@@ -569,9 +569,7 @@
                     muted
                     loop
                     playsinline
-                    preload="metadata"
-                    poster="/assets/media/baqaya-teaser-poster.jpg">
-                    <source src="/assets/media/baqaya-teaser.mp4" type="video/mp4">
+                    preload="metadata">
                 </video>
 
                 <div class="cinema-scrim"></div>
@@ -611,8 +609,8 @@
             </div>
 
             <p class="cinema-caption">
-                <span data-lang-ar>لمحة من مجلس بقايا<span class="gold-dot">✦</span>نونية ابن زيدون</span>
-                <span data-lang-en>A glimpse of Baqaya<span class="gold-dot">✦</span>Ibn Zaydun</span>
+                <span data-lang-ar id="captionAr">لمحة من مجلس بقايا<span class="gold-dot">✦</span>نونية ابن زيدون</span>
+                <span data-lang-en id="captionEn">A glimpse of Baqaya<span class="gold-dot">✦</span>Ibn Zaydun</span>
             </p>
         </div>
     </main>
@@ -665,9 +663,26 @@
                 langBtn.textContent = isEn ? 'عربي' : 'EN';
             });
 
-            // Cinema Teaser Controls
+            // Cinema Teaser Rotation & Controls (extensible list)
+            const teasers = [
+                {
+                    src: '/assets/media/baqaya-teaser.mp4',
+                    poster: '/assets/media/baqaya-teaser-poster.jpg',
+                    ar: 'لمحة من مجلس بقايا<span class="gold-dot">✦</span>نونية ابن زيدون',
+                    en: 'A glimpse of Baqaya<span class="gold-dot">✦</span>Ibn Zaydun'
+                },
+                {
+                    src: '/assets/media/baqaya-teaser-female.mp4',
+                    poster: '/assets/media/baqaya-teaser-female-poster.jpg',
+                    ar: 'لمحة من مجلس بقايا<span class="gold-dot">✦</span>نونية ابن زيدون',
+                    en: 'A glimpse of Baqaya<span class="gold-dot">✦</span>Ibn Zaydun'
+                }
+            ];
+
             const frame = document.getElementById('cinemaFrame');
             const video = document.getElementById('teaserVideo');
+            const captionAr = document.getElementById('captionAr');
+            const captionEn = document.getElementById('captionEn');
             const soundCta = document.getElementById('soundCta');
             const playPauseBtn = document.getElementById('playPauseBtn');
             const muteBtn = document.getElementById('muteBtn');
@@ -675,6 +690,24 @@
             const playIcon = document.getElementById('playIcon');
             const progressFill = document.getElementById('progressFill');
             let restartedOnce = false;
+
+            let chosenIndex = Math.floor(Math.random() * teasers.length);
+            try {
+                const lastIdx = parseInt(sessionStorage.getItem('baqaya_last_teaser'), 10);
+                if (!Number.isNaN(lastIdx) && teasers.length > 1) {
+                    const others = teasers.map((_, i) => i).filter(i => i !== lastIdx);
+                    chosenIndex = others[Math.floor(Math.random() * others.length)];
+                }
+                sessionStorage.setItem('baqaya_last_teaser', String(chosenIndex));
+            } catch (_) {}
+
+            const activeTeaser = teasers[chosenIndex];
+            video.poster = activeTeaser.poster;
+            video.src = activeTeaser.src;
+            video.load();
+            video.play().catch(() => {});
+            if (captionAr) captionAr.innerHTML = activeTeaser.ar;
+            if (captionEn) captionEn.innerHTML = activeTeaser.en;
 
             function syncPlayIcons() {
                 const paused = video.paused;
