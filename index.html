@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بقايا — Baqaya | مجلس الشعر العربي — قريباً</title>
+    <meta name="description" content="بقايا أملٍ وجروحٍ وتاريخٍ وشغفٍ وحبّ… بقيت لأن مشاعر إنسانٍ ما باحت بها. مجلس الشعر العربي الفصيح — قريباً على الويب و Android و iOS.">
+    <link rel="canonical" href="https://baqaya.net/">
+    <meta property="og:title" content="بقايا — Baqaya | مجلس الشعر العربي">
+    <meta property="og:description" content="بقايا أملٍ وجروحٍ وتاريخٍ وشغفٍ وحبّ… بقيت لأن مشاعر إنسانٍ ما باحت بها. قريباً على الويب و Android و iOS.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://baqaya.net/">
+    <meta property="og:image" content="https://baqaya.net/og-image.png">
+    <meta name="theme-color" content="#0A0A0F">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/brand/tokens.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-main: #0A0A0F;
+            --bg-surface: #12121B;
+            --border-subtle: #1F1F2D;
+            --gold: #D4A017;
+            --gold-soft: #F5D77A;
+            --text-main: #F8F5EE;
+            --text-muted: #B8B2A6;
+            --glow-alpha: 0.14;
+        }
+
+        [data-theme="light"] {
+            --bg-main: #F8F5EE;
+            --bg-surface: #FFFFFF;
+            --border-subtle: #E5DFD2;
+            --gold: #A6760B;
+            --gold-soft: #C89214;
+            --text-main: #0A0A0F;
+            --text-muted: #5A5750;
+            --glow-alpha: 0.08;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            position: relative;
+        }
+
+        body.en {
+            direction: ltr;
+        }
+
+        [data-lang-en] { display: none; }
+        body.en [data-lang-ar] { display: none; }
+        body.en [data-lang-en] { display: initial; }
+        body.en p[data-lang-en], body.en div[data-lang-en] { display: block; }
+
+        /* Ambient Midnight / Editorial Glow */
+        .ambient {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 65% 50% at 50% 18%, rgba(212, 160, 23, var(--glow-alpha)) 0%, transparent 65%),
+                radial-gradient(ellipse 50% 45% at 50% 85%, rgba(212, 160, 23, calc(var(--glow-alpha) * 0.55)) 0%, transparent 70%);
+        }
+
+        /* Subtle Top Controls */
+        header {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 50px;
+            background: rgba(212, 160, 23, 0.10);
+            border: 1px solid rgba(212, 160, 23, 0.28);
+            color: var(--gold-soft);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        [data-theme="light"] .status-chip {
+            color: var(--gold);
+            background: rgba(166, 118, 11, 0.08);
+            border-color: rgba(166, 118, 11, 0.25);
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 10px var(--gold);
+            animation: pulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.45; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ctrl-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            padding: 7px 13px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .ctrl-btn:hover {
+            border-color: var(--gold);
+            color: var(--text-main);
+        }
+
+        /* Main Center Stage */
+        main {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 24px 48px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .logo-wrap {
+            margin-bottom: 24px;
+            animation: fadeUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        .logo-img {
+            width: 210px;
+            max-width: 56vw;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .logo-light { display: none; }
+        [data-theme="light"] .logo-dark { display: none; }
+        [data-theme="light"] .logo-light { display: block; }
+
+        .manifesto {
+            font-family: 'Amiri', serif;
+            font-size: clamp(22px, 3.8vw, 30px);
+            line-height: 1.95;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            animation: fadeUp 1.05s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        .manifesto-en {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(21px, 3.2vw, 28px);
+            line-height: 1.65;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 12px;
+            animation: fadeUp 1.05s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        .sub-note {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.85;
+            max-width: 520px;
+            margin-bottom: 34px;
+            animation: fadeUp 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        /* Poetic Couplet Frame */
+        .verse-card {
+            width: 100%;
+            max-width: 580px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 22px;
+            padding: 28px 24px 24px;
+            margin-bottom: 32px;
+            position: relative;
+            animation: fadeUp 1.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        .verse-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .verse-line {
+            font-family: 'Amiri', serif;
+            font-size: clamp(20px, 3.2vw, 25px);
+            line-height: 2.05;
+            color: var(--text-main);
+        }
+
+        .verse-poet {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .platforms {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: fadeUp 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        .platform-pill {
+            padding: 8px 16px;
+            border-radius: 50px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        footer {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px 24px 30px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.2s ease;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient"></div>
+
+    <header>
+        <div class="status-chip">
+            <span class="pulse-dot"></span>
+            <span data-lang-ar>تحت التأسيس · قريباً</span>
+            <span data-lang-en>Crafting the Salon · Coming Soon</span>
+        </div>
+        <div class="controls">
+            <button class="ctrl-btn" id="themeBtn" type="button" aria-label="Toggle theme">
+                <span data-lang-ar>وضع الورق</span>
+                <span data-lang-en>Paper Mode</span>
+            </button>
+            <button class="ctrl-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="logo-wrap">
+            <img src="/assets/brand/baqaya_lockup_vertical_dark.png" alt="بقايا — Baqaya" class="logo-img logo-dark">
+            <img src="/assets/brand/baqaya_lockup_vertical_light.png" alt="بقايا — Baqaya" class="logo-img logo-light">
+        </div>
+
+        <p class="manifesto" data-lang-ar>
+            بقايا أملٍ، وجروحٍ، وتاريخٍ، وشغفٍ، وحبّ…<br>
+            بقيت لأنّ مشاعر إنسانٍ ما باحت بها.
+        </p>
+        <p class="manifesto-en" data-lang-en>
+            Remnants of hope, wounds, history, passion, and love…<br>
+            that endured because a human heart spoke them.
+        </p>
+
+        <p class="sub-note" data-lang-ar>
+            نُعدّ الآن مجلساً شعرياً عربياً يليق بعيون الشعر الفصيح عبر أحد عشر عصراً — قراءةً، وإلقاءً فصيحاً، ومعجماً بلمسة واحدة.
+        </p>
+        <p class="sub-note" data-lang-en>
+            We are crafting an intimate Arabic poetry salon spanning eleven classical eras — reading, Fusha recitation, and classical lexicon in one quiet sanctuary.
+        </p>
+
+        <section class="verse-card" aria-label="Featured verse">
+            <div class="verse-line" id="vSadr">هَلْ تَذْكُرُونَ غَرِيباً عَادَهُ شَجَنُ</div>
+            <div class="verse-line" id="vAjuz">مِنْ ذِكْرِكُمْ وَجَفَا أَجْفَانَهُ الْوَسَنُ</div>
+            <div class="verse-poet" id="vPoet">✦  ابن زيدون  ·  العصر الأندلسي  ✦</div>
+        </section>
+
+        <div class="platforms">
+            <span class="platform-pill">Web · Baqaya.net</span>
+            <span class="platform-pill">Android · <span data-lang-ar>قريباً</span><span data-lang-en>Coming Soon</span></span>
+            <span class="platform-pill">iOS · <span data-lang-ar>قريباً</span><span data-lang-en>Coming Soon</span></span>
+        </div>
+    </main>
+
+    <footer>
+        <span>© 2026 Baqaya</span>
+        <span>·</span>
+        <a href="/privacy-policy.html">
+            <span data-lang-ar>سياسة الخصوصية</span>
+            <span data-lang-en>Privacy Policy</span>
+        </a>
+        <span>·</span>
+        <a href="mailto:fayez@fayezam.com">fayez@fayezam.com</a>
+    </footer>
+
+    <script>
+        (function () {
+            const verses = [
+                ["هَلْ تَذْكُرُونَ غَرِيباً عَادَهُ شَجَنُ", "مِنْ ذِكْرِكُمْ وَجَفَا أَجْفَانَهُ الْوَسَنُ", "✦  ابن زيدون  ·  العصر الأندلسي  ✦"],
+                ["يُخْفِي لَوَاعِجَهُ وَالشَّوْقُ يَفْضَحُهُ", "فَقَدْ تَسَاوَى لَدَيْهِ السِّرُّ وَالْعَلَنُ", "✦  ابن زيدون  ·  العصر الأندلسي  ✦"],
+                ["وَمَا كُنْتُ مِمَّنْ يَدْخُلُ الْعِشْقُ قَلْبَهُ", "وَلَكِنَّ مَنْ يُبْصِرْ جُفُونَكَ يَعْشَقِ", "✦  المتنبي  ·  العصر العباسي  ✦"],
+                ["أَذَكَرْتَنِي سَالِفَ الْعَيْشِ الَّذِي طَابَا", "يَا لَيْتَ غَائِبَ ذَاكَ الْعَهْدِ قَدْ آبَا", "✦  ابن زيدون  ·  العصر الأندلسي  ✦"]
+            ];
+            const pick = verses[Math.floor(Math.random() * verses.length)];
+            document.getElementById('vSadr').textContent = pick[0];
+            document.getElementById('vAjuz').textContent = pick[1];
+            document.getElementById('vPoet').textContent = pick[2];
+
+            const html = document.documentElement;
+            const themeBtn = document.getElementById('themeBtn');
+            const langBtn = document.getElementById('langBtn');
+
+            function updateThemeLabel() {
+                const isLight = html.getAttribute('data-theme') === 'light';
+                themeBtn.innerHTML = isLight
+                    ? '<span data-lang-ar>الوضع الليلي</span><span data-lang-en>Night Mode</span>'
+                    : '<span data-lang-ar>وضع الورق</span><span data-lang-en>Paper Mode</span>';
+            }
+
+            themeBtn.addEventListener('click', () => {
+                const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                html.setAttribute('data-theme', next);
+                updateThemeLabel();
+            });
+
+            langBtn.addEventListener('click', () => {
+                const isEn = document.body.classList.toggle('en');
+                html.lang = isEn ? 'en' : 'ar';
+                html.dir = isEn ? 'ltr' : 'rtl';
+                langBtn.textContent = isEn ? 'عربي' : 'EN';
+            });
+        })();
+    </script>
+</body>
+</html>

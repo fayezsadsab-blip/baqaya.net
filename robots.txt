@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /diwan/
+
+Sitemap: https://baqaya.net/sitemap.xml

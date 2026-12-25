@@ -1,0 +1,40 @@
+/* Baqaya — بقايا Brand Design Tokens (v1.0) */
+
+:root,
+[data-theme="dark"] {
+  /* Core Brand Palette — Dark (Primary) */
+  --baqaya-bg: #0A0A0F;
+  --baqaya-surface: #12121B;
+  --baqaya-border: #1F1F2D;
+
+  --baqaya-gold: #D4A017;
+  --baqaya-gold-bright: #F5D77A;
+  --baqaya-gold-muted: rgba(212, 160, 23, 0.72);
+
+  --baqaya-text: #F8F5EE;
+  --baqaya-text-muted: #B8B2A6;
+
+  /* Typography */
+  --baqaya-font-poetry: "Amiri", "Noto Naskh Arabic", serif;
+  --baqaya-font-ui: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+  --baqaya-font-latin-serif: "Cormorant Garamond", "Didot", Georgia, serif;
+
+  /* Watermark & Lockup Defaults */
+  --baqaya-watermark-opacity: 0.78;
+}
+
+[data-theme="light"] {
+  /* Core Brand Palette — Light (Editorial Paper) */
+  --baqaya-bg: #F8F5EE;
+  --baqaya-surface: #FFFFFF;
+  --baqaya-border: #E5DFD2;
+
+  --baqaya-gold: #A6760B;
+  --baqaya-gold-bright: #C89214;
+  --baqaya-gold-muted: rgba(166, 118, 11, 0.78);
+
+  --baqaya-text: #0A0A0F;
+  --baqaya-text-muted: #5A5750;
+
+  --baqaya-watermark-opacity: 0.80;
+}
